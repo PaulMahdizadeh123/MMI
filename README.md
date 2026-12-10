@@ -15,12 +15,10 @@
   <b>Mohammad Mahdizadeh</b> &nbsp;·&nbsp;
   <b>Jianjian Cao</b> &nbsp;·&nbsp;
   <b>Peng Ye</b> &nbsp;·&nbsp;
-  <b>Tao Chen</b><sup>†</sup>
+  <b>Tao Chen</b>
 </p>
 
 <p>School of Information Science and Technology, Fudan University</p>
-
-<p> &nbsp;&nbsp; <sup>†</sup> Corresponding author</p>
 
 <p><b>IEEE Transactions on Multimedia</b>, vol. 28, pp. 400–414, 2026</p>
 
@@ -34,7 +32,6 @@
 </p>
 
 <p>
-  <a href="#-method"><b>Method</b></a> &nbsp;|&nbsp;
   <a href="#-installation"><b>Installation</b></a> &nbsp;|&nbsp;
   <a href="#-model-zoo"><b>Model Zoo</b></a> &nbsp;|&nbsp;
   <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;|&nbsp;
@@ -69,93 +66,6 @@ Enhancing a single RGB image often fails where the scene is almost completely da
 - **Illumination-guided state-space modelling.** Every block of the Mamba-UNet uses the brightness features as the attention query and a four-direction selective scan for global context, at a cost linear in the number of pixels.
 - **Two-level cross-modal fusion.** A parameter-free channel exchange performs local fusion; a Multimodal Mamba Block, guided by both modalities, performs global fusion.
 - **Reproducible by construction.** Fixed split files, configuration-driven experiments, unit tests, and a written record of every implementation decision.
-
-## 🧠 Method
-
-```mermaid
-flowchart LR
-    RGB["Low-light RGB"] --> S1
-    IR["Infrared"] --> S1
-
-    subgraph S1["Stage 1 · Initial Illumination Estimation"]
-        direction TB
-        P["Bright-channel prior"] --> E["Lightweight estimator"]
-    end
-
-    S1 -- "lit image + brightness features" --> S2
-
-    subgraph S2["Stage 2 · Illumination Corruption Restoration"]
-        U["Mamba-UNet with IISSM blocks"]
-    end
-
-    S2 -- "enhanced RGB" --> S3
-    IR --> S3
-
-    subgraph S3["Stage 3 · Multimodal Fusion Enhancement"]
-        direction TB
-        F1["CNN + Mamba encoders"] --> F2["Local Fusion Level: channel exchange"]
-        F2 --> F3["Global Fusion Level: Multimodal Mamba Block"]
-        F3 --> F4["Mamba + CNN decoder"]
-    end
-
-    S3 --> OUT["Enhanced output"]
-```
-
-### Stage 1 · Initial Illumination Estimation
-
-Following Retinex theory, an image is modelled as reflectance multiplied element-wise by illumination:
-
-```math
-I = R \odot L
-```
-
-The bright channels of the RGB image and the infrared image are averaged into an illumination prior. A lightweight estimator (1×1 convolution, depth-wise 5×5 convolution, 1×1 convolution) maps the RGB image and this prior to a three-channel brightness map and a brightness feature, and the brightness map lights up the input:
-
-```math
-L_p = \operatorname{mean}_c\big([\,I_1',\, I_2'\,]\big), \qquad (I_{lu},\, F_{lu}) = \mathcal{E}(I_1,\, L_p)
-```
-
-### Stage 2 · Illumination Corruption Restoration
-
-Brightening amplifies noise, colour distortion and exposure errors. A three-scale Mamba-UNet removes them and adds its output to the lit image as a residual:
-
-```math
-I_{en} = \mathcal{R}(I_{lu},\, F_{lu}) + I_{lu}
-```
-
-Each level is built from the **Illumination Integration State Space Model (IISSM)**:
-
-| Component | Function |
-|---|---|
-| **IAI** · Illumination Attention Integrator | Multi-head cross-attention in which the brightness feature is the query and the image feature provides key and value, so darker regions receive more attention. |
-| **DSFS** · Dynamic Spatial Feature Scanning | Selective state-space scan unfolded from the four image corners; the state dimension grows from 16 to 64 with depth. |
-| **LN + FFN** | Layer normalisation and a feed-forward network with a residual connection. |
-
-### Stage 3 · Multimodal Fusion Enhancement
-
-| Component | Function |
-|---|---|
-| **Feature mapping** | Two 3×3 convolutions with LeakyReLU capture local structure for each modality; stacked Mamba blocks then capture global context. |
-| **LFL** · Local Fusion Level | Channels are exchanged between the RGB and infrared features under a fixed binary mask, with no extra parameters, and each stream is refined by a Mamba block. |
-| **GFL** · Global Fusion Level | The Multimodal Mamba Block runs a selective scan on each modality and gates both with the fused feature, giving Mamba a cross-attention-like mechanism. |
-| **Reconstruction** | Mamba blocks followed by a CNN decoder produce the final image. |
-
-### Training objectives
-
-Training has two phases. Phase 1 trains stages 1 and 2 jointly; phase 2 trains stage 3 with the earlier stages frozen.
-
-| Phase | Trains | Data | Objective |
-|:---:|---|---|---|
-| **1** | Stages 1 + 2 | LOL-v1 (485 train / 15 test), with generated IR-style images for the illumination prior | Illumination consistency, reconstruction, smoothness |
-| **2** | Stage 3 | 240 night-time pairs from LLVIP | Structure, texture, intensity |
-
-```math
-\mathcal{L}_{enh} = \lambda_1 \lVert L - \hat{L} \rVert_1 + \lambda_2 \lVert I_{en} - I_{gt} \rVert_1 + \lambda_3 \lVert \nabla \hat{L} \rVert_1
-```
-
-```math
-\mathcal{L}_{fuse} = \lambda_1 \mathcal{L}_{ssim} + \lambda_2 \mathcal{L}_{text} + \lambda_3 \mathcal{L}_{int}
-```
 
 ## 🔧 Installation
 
