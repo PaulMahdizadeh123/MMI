@@ -288,7 +288,7 @@ This project is released under the [MIT License](LICENSE). Datasets and third-pa
 
 ## 📬 Contact
 
-For questions and bug reports, please open a [GitHub issue](https://github.com/PaulMahdizadeh123/MMI/issues). For other enquiries, contact Mohammad Mahdizadeh at Paul.Mahdizadeh@Gmail.com
+For questions and bug reports, please open a [GitHub issue](https://github.com/PaulMahdizadeh123/MMI/issues). For other enquiries, contact Mohammad (PAUL) Mahdizadeh at Paul.Mahdizadeh@Gmail.com
 
 <div align="center">
 <br>
