@@ -12,15 +12,15 @@
 <h1>Mamba-Based Progressive-Recovery Framework<br>for Multimodal Low-Light Image Enhancement</h1>
 
 <p>
-  <b>Mohammad Mahdizadeh</b><sup>*</sup> &nbsp;·&nbsp;
-  <b>Jianjian Cao</b><sup>*</sup> &nbsp;·&nbsp;
+  <b>Mohammad Mahdizadeh</b> &nbsp;·&nbsp;
+  <b>Jianjian Cao</b> &nbsp;·&nbsp;
   <b>Peng Ye</b> &nbsp;·&nbsp;
   <b>Tao Chen</b><sup>†</sup>
 </p>
 
 <p>School of Information Science and Technology, Fudan University</p>
 
-<p><sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding author</p>
+<p> &nbsp;&nbsp; <sup>†</sup> Corresponding author</p>
 
 <p><b>IEEE Transactions on Multimedia</b>, vol. 28, pp. 400–414, 2026</p>
 
