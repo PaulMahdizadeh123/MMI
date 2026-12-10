@@ -281,18 +281,6 @@ If you find this work useful, please consider citing the paper and giving the re
 }
 ```
 
-## 🙏 Acknowledgements
-
-This implementation builds on the following projects. We thank their authors for releasing their work.
-
-| Project | Used for |
-|---|---|
-| [Mamba](https://github.com/state-spaces/mamba) · [VMamba](https://github.com/MzeroMiko/VMamba) | Selective state-space models and 2D scanning |
-| [RetinexMamba](https://github.com/YhuoyuH/RetinexMamba) · [Retinexformer](https://github.com/caiyuanhao1998/Retinexformer) | Retinex-based illumination estimation and restoration |
-| [MambaDFuse](https://github.com/Lizhe1228/MambaDFuse) · [SwinFusion](https://github.com/Linfeng-Tang/SwinFusion) | Multimodal fusion design and fusion losses |
-| [PID](https://github.com/fangyuanmao/PID) | Infrared-style image generation |
-| [BasicSR](https://github.com/XPixelGroup/BasicSR) · [IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch) | Training utilities and image-quality metrics |
-| [LOL](https://daooshee.github.io/BMVC2018website/) · [LLVIP](https://bupt-ai-cz.github.io/LLVIP/) · [MSRS](https://github.com/Linfeng-Tang/MSRS) | Datasets |
 
 ## 📄 License
 
@@ -300,7 +288,7 @@ This project is released under the [MIT License](LICENSE). Datasets and third-pa
 
 ## 📬 Contact
 
-For questions and bug reports, please open a [GitHub issue](https://github.com/PaulMahdizadeh123/MMI/issues). For other enquiries, contact Mohammad Mahdizadeh at 20110720115@fudan.edu.cn.
+For questions and bug reports, please open a [GitHub issue](https://github.com/PaulMahdizadeh123/MMI/issues). For other enquiries, contact Mohammad Mahdizadeh at Paul.Mahdizadeh@Gmail.com
 
 <div align="center">
 <br>
