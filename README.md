@@ -1,11 +1,9 @@
 <!--
-  BEFORE PUBLISHING: search for "TBD" and "TODO" and replace each one.
-    1. "This repository" rows in the results, runtime and model-zoo tables -> from results/*/summary.json and REPORT.md
-    2. Checkpoint download links                                          -> after uploading the weights
-    3. assets/teaser.png, assets/framework.png, assets/qualitative_*.png  -> export into assets/
-    4. Tested environment table                                           -> from requirements.txt
-    5. Script arguments, config names, data layout                        -> check against the final code
-    6. Release date in "News" and the boxes under "Release status"
+  BEFORE PUBLISHING: search for "TODO" and replace each one.
+    1. Checkpoint download links                    -> after uploading the weights
+    2. Tested environment table                     -> from requirements.txt
+    3. Script arguments, config names, data layout  -> check against the final code
+    4. Release date in "News" and the boxes under "Release status"
   Delete this comment when done.
 -->
 
@@ -37,7 +35,6 @@
 
 <p>
   <a href="#-method"><b>Method</b></a> &nbsp;|&nbsp;
-  <a href="#-results"><b>Results</b></a> &nbsp;|&nbsp;
   <a href="#-installation"><b>Installation</b></a> &nbsp;|&nbsp;
   <a href="#-model-zoo"><b>Model Zoo</b></a> &nbsp;|&nbsp;
   <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;|&nbsp;
@@ -45,8 +42,6 @@
   <a href="#-evaluation"><b>Evaluation</b></a> &nbsp;|&nbsp;
   <a href="#-citation"><b>Citation</b></a>
 </p>
-
-<img src="assets/teaser.png" width="95%" alt="Low-light RGB input, infrared input, and enhanced output">
 
 </div>
 
@@ -58,7 +53,7 @@
 <summary><b>Abstract</b></summary>
 <br>
 
-Enhancing a single RGB image often fails where the scene is almost completely dark, because the detail is simply not present in the input. RGB-infrared methods can recover that detail, but they tend to produce uneven exposure, washed-out colour and an "infrared look". This work proposes a three-stage progressive-recovery framework built on Mamba state-space models. A lightweight network estimates illumination from both modalities; a Mamba-UNet restores the corruption introduced by brightening; and a CNN-Mamba encoder-decoder with local and global cross-modal fusion integrates complementary infrared information. On LLVIP and MSRS the method outperforms ten single-image and multimodal baselines on Edge Intensity, Entropy, Average Gradient, NIQE and BRISQUE, and ranks second on Spatial Frequency.
+Enhancing a single RGB image often fails where the scene is almost completely dark, because the detail is simply not present in the input. RGB-infrared methods can recover that detail, but they tend to produce uneven exposure, washed-out colour and an "infrared look". This work proposes a three-stage progressive-recovery framework built on Mamba state-space models. A lightweight network estimates illumination from both modalities; a Mamba-UNet restores the corruption introduced by brightening; and a CNN-Mamba encoder-decoder with local and global cross-modal fusion integrates complementary infrared information. The framework is evaluated on the LLVIP and MSRS benchmarks; experimental results are reported in the paper.
 
 </details>
 
@@ -76,10 +71,6 @@ Enhancing a single RGB image often fails where the scene is almost completely da
 - **Reproducible by construction.** Fixed split files, configuration-driven experiments, unit tests, and a written record of every implementation decision.
 
 ## 🧠 Method
-
-<p align="center">
-  <img src="assets/framework.png" width="95%" alt="Architecture of the proposed framework">
-</p>
 
 ```mermaid
 flowchart LR
@@ -165,116 +156,6 @@ Training has two phases. Phase 1 trains stages 1 and 2 jointly; phase 2 trains s
 ```math
 \mathcal{L}_{fuse} = \lambda_1 \mathcal{L}_{ssim} + \lambda_2 \mathcal{L}_{text} + \lambda_3 \mathcal{L}_{int}
 ```
-
-## 📊 Results
-
-Six no-reference metrics are reported.
-
-| Metric | Measures | Better |
-|---|---|:---:|
-| **EI** · Edge Intensity | Contrast at edges | ↑ |
-| **SF** · Spatial Frequency | Overall activity and fine detail | ↑ |
-| **EN** · Entropy | Information content | ↑ |
-| **AG** · Average Gradient | Sharpness | ↑ |
-| **NIQE** | Deviation from natural-scene statistics | ↓ |
-| **BRISQUE** | Perceptual naturalness | ↓ |
-
-### Main results
-
-"Paper" rows are the values published in Table I. "This repository" rows are produced by the released code, weights and split files.
-
-| Dataset | Source | EI ↑ | SF ↑ | EN ↑ | AG ↑ | NIQE ↓ | BRISQUE ↓ |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **LLVIP** | Paper | 55.236 | 18.972 | 7.583 | 5.612 | 3.476 | 26.001 |
-| | This repository | TBD | TBD | TBD | TBD | TBD | TBD |
-| **MSRS** | Paper | 52.225 | 13.835 | 7.493 | 5.003 | 3.415 | 31.734 |
-| | This repository | TBD | TBD | TBD | TBD | TBD | TBD |
-
-<details>
-<summary><b>Comparison with state-of-the-art methods on LLVIP</b> (values as published in the paper)</summary>
-<br>
-
-Best in **bold**, second best <u>underlined</u>.
-
-| Method | Venue | Input | EI ↑ | SF ↑ | EN ↑ | AG ↑ | NIQE ↓ | BRISQUE ↓ |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RAUS | TPAMI 2023 | RGB | 53.560 | 18.321 | 6.212 | 5.342 | 3.986 | 29.326 |
-| ICSP | TCSVT 2024 | RGB | <u>54.582</u> | **21.947** | 6.754 | <u>5.557</u> | 4.889 | 32.943 |
-| SSIF | DSP 2023 | RGB | 49.559 | 15.811 | 6.871 | 4.802 | 3.953 | <u>26.866</u> |
-| FLWNet | arXiv 2023 | RGB | 41.442 | 12.662 | <u>7.365</u> | 3.891 | 4.512 | 32.275 |
-| RetinexMamba | ICONIP 2024 | RGB | 53.079 | 16.434 | 6.642 | 5.326 | 3.908 | 27.821 |
-| URetinex-Net | CVPR 2022 | RGB | 40.447 | 11.819 | 7.223 | 3.852 | 3.876 | 27.912 |
-| DIVFusion | Inf. Fusion 2023 | RGB + IR | 50.214 | 18.214 | 7.317 | 5.514 | <u>3.792</u> | 29.216 |
-| DenseFuse | TIP 2019 | RGB + IR | 39.846 | 11.010 | 6.005 | 3.916 | 4.787 | 33.067 |
-| U2Fusion | TPAMI 2020 | RGB + IR | 40.811 | 11.213 | 6.098 | 4.121 | 4.381 | 31.216 |
-| LENFusion | TIM 2024 | RGB + IR | 51.132 | 18.298 | 7.359 | 5.476 | 3.813 | 29.746 |
-| **Ours** | TMM 2026 | RGB + IR | **55.236** | <u>18.972</u> | **7.583** | **5.612** | **3.476** | **26.001** |
-
-</details>
-
-<details>
-<summary><b>Comparison with state-of-the-art methods on MSRS</b> (values as published in the paper)</summary>
-<br>
-
-Best in **bold**, second best <u>underlined</u>.
-
-| Method | Venue | Input | EI ↑ | SF ↑ | EN ↑ | AG ↑ | NIQE ↓ | BRISQUE ↓ |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RAUS | TPAMI 2023 | RGB | 51.760 | 13.436 | 6.392 | 5.044 | 4.439 | 35.217 |
-| ICSP | TCSVT 2024 | RGB | 47.285 | **14.488** | 6.629 | 4.632 | 4.321 | <u>32.214</u> |
-| SSIF | DSP 2023 | RGB | 47.120 | 13.145 | 6.826 | 4.537 | 4.171 | 38.548 |
-| FLWNet | arXiv 2023 | RGB | 37.042 | 8.795 | <u>7.331</u> | 3.395 | 5.252 | 48.275 |
-| RetinexMamba | ICONIP 2024 | RGB | 51.565 | 11.168 | 6.792 | <u>4.886</u> | 4.315 | 33.023 |
-| URetinex-Net | CVPR 2022 | RGB | 35.815 | 8.098 | 7.231 | 3.324 | 4.271 | 38.843 |
-| DIVFusion | Inf. Fusion 2023 | RGB + IR | <u>51.842</u> | 13.009 | 7.214 | 2.052 | <u>3.536</u> | 32.371 |
-| DenseFuse | TIP 2019 | RGB + IR | 38.639 | 8.162 | 6.103 | 2.613 | 4.561 | 47.859 |
-| U2Fusion | TPAMI 2020 | RGB + IR | 39.871 | 9.465 | 6.529 | 2.902 | 4.994 | 46.372 |
-| LENFusion | TIM 2024 | RGB + IR | 13.169 | 13.125 | 7.286 | 3.138 | 3.745 | 32.456 |
-| **Ours** | TMM 2026 | RGB + IR | **52.225** | <u>13.835</u> | **7.493** | **5.003** | **3.415** | **31.734** |
-
-</details>
-
-<details>
-<summary><b>Ablation study on LLVIP</b> (values as published in the paper)</summary>
-<br>
-
-| Setting | EI ↑ | SF ↑ | EN ↑ | AG ↑ | NIQE ↓ | BRISQUE ↓ |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Phase 1 output only (stages 1 + 2) | 53.812 | 18.968 | 7.598 | 5.711 | 3.569 | 26.098 |
-| I. w/o global feature extraction | 53.515 | 18.969 | 7.582 | 5.610 | 3.530 | 26.177 |
-| II. w/o local fuse module | 53.515 | 18.968 | 7.582 | 5.611 | 3.541 | 26.178 |
-| III. No swap, no exchange | 53.515 | 18.968 | 7.582 | 5.610 | 3.551 | 26.178 |
-| IV. Channel swap instead of channel exchange | 53.515 | 18.969 | 7.582 | 5.611 | 3.561 | 26.179 |
-| V. w/o global fuse module | 53.513 | 18.971 | 7.581 | 5.609 | 3.572 | 26.177 |
-| VI. One modality as guidance | 53.514 | 18.969 | 7.581 | 5.609 | 3.568 | 26.178 |
-| VII. The other modality as guidance | 53.511 | 18.969 | 7.581 | 5.608 | 3.567 | 26.179 |
-| VIII. w/o Mamba blocks in reconstruction | 53.513 | 18.970 | 7.580 | 5.610 | 3.754 | 26.178 |
-| **Full model** | **54.518** | **19.125** | **7.683** | **5.916** | **3.391** | **26.093** |
-
-The same ablations re-run with this code base are reported in [`REPORT.md`](REPORT.md).
-
-</details>
-
-### Runtime
-
-Frames per second of the full three-stage model on LLVIP images.
-
-| Hardware | 256 × 256 | 512 × 512 | 1024 × 1024 |
-|---|:---:|:---:|:---:|
-| NVIDIA RTX 4090 (paper) | 61.45 | 53.16 | 29.07 |
-| NVIDIA DGX Spark, GB10 (this repository) | TBD | TBD | TBD |
-
-### Visual comparison
-
-<p align="center">
-  <img src="assets/qualitative_llvip.png" width="95%" alt="Qualitative comparison on LLVIP">
-  <br><em>LLVIP</em>
-</p>
-
-<p align="center">
-  <img src="assets/qualitative_msrs.png" width="95%" alt="Qualitative comparison on MSRS">
-  <br><em>MSRS</em>
-</p>
 
 ## 🔧 Installation
 
@@ -366,10 +247,10 @@ python scripts/prepare_data.py --root data/
 
 ## 🏛 Model Zoo
 
-| Model | Stages | Training data | Params | Download |
-|---|:---:|---|:---:|:---:|
-| `phase1_best.pth` | 1 + 2 | LOL-v1 | TBD | TODO |
-| `phase2_best.pth` | 3 | LLVIP (240 pairs) | TBD | TODO |
+| Model | Stages | Training data | Download |
+|---|:---:|---|:---:|
+| `phase1_best.pth` | 1 + 2 | LOL-v1 | TODO |
+| `phase2_best.pth` | 3 | LLVIP (240 pairs) | TODO |
 
 Place both files in `checkpoints/`.
 
@@ -421,25 +302,31 @@ python scripts/evaluate.py \
 python scripts/evaluate.py \
     --phase1 checkpoints/phase1_best.pth --phase2 checkpoints/phase2_best.pth \
     --split  splits/msrs_test50.txt      --out    results/msrs/
-
-# Runtime
-python scripts/benchmark_fps.py --sizes 256 512 1024
 ```
 
-Each run writes the enhanced images, a per-image CSV, and a summary JSON with all six metrics.
+Each run writes the enhanced images, a per-image CSV, and a summary JSON with the six no-reference metrics used in the paper:
+
+| Metric | Measures | Better |
+|---|---|:---:|
+| **EI** · Edge Intensity | Contrast at edges | ↑ |
+| **SF** · Spatial Frequency | Overall activity and fine detail | ↑ |
+| **EN** · Entropy | Information content | ↑ |
+| **AG** · Average Gradient | Sharpness | ↑ |
+| **NIQE** | Deviation from natural-scene statistics | ↓ |
+| **BRISQUE** | Perceptual naturalness | ↓ |
 
 **Metric conventions.** EI, SF, EN and AG are computed on 8-bit grayscale images, following common infrared-visible fusion benchmarks. NIQE follows the BasicSR implementation; BRISQUE follows IQA-PyTorch (`pyiqa`).
+
+For quantitative and qualitative results, please refer to the [paper](https://doi.org/10.1109/TMM.2025.3623502).
 
 ## 🔬 Reproducibility
 
 | Aspect | How it is handled |
 |---|---|
-| **Test subsets** | The paper evaluates on randomly selected pairs. The exact lists used here are fixed in [`splits/`](splits/), so every reported number can be regenerated. |
-| **Sampling spread** | [`REPORT.md`](REPORT.md) also gives results on the full test sets and the mean ± standard deviation over 20 random 50-pair draws. |
+| **Test subsets** | The paper evaluates on randomly selected pairs. The exact lists used here are fixed in [`splits/`](splits/), so every evaluation can be repeated on the same images. |
 | **Open design choices** | Details the paper does not specify (loss weights, fusion colour space, IR-style generation, and others) are listed in [`ASSUMPTIONS.md`](ASSUMPTIONS.md) with the configuration flag that controls each. |
 | **Model selection** | Hyperparameters and checkpoints were chosen on a validation split that shares no image with any test list. |
 | **Determinism** | Seeds, resolved configurations and commit hashes are stored with each checkpoint. Small numerical differences across GPU architectures are expected. |
-| **Runtime** | Throughput depends on hardware; compare FPS only within the same hardware row. |
 
 ## 📁 Repository Structure
 
@@ -452,11 +339,10 @@ MMI/
 │   ├── metrics/        EI, SF, EN, AG, NIQE, BRISQUE, PSNR, SSIM
 │   ├── losses.py       Enhancement loss (phase 1) and fusion loss (phase 2)
 │   └── utils/
-├── scripts/            prepare_data · train · evaluate · infer · benchmark_fps · make_figures
+├── scripts/            prepare_data · train · evaluate · infer
 ├── splits/             Fixed train / validation / test lists
 ├── tests/              Unit tests
 ├── ASSUMPTIONS.md      Implementation decisions
-├── REPORT.md           Full results, ablations and analysis
 └── requirements.txt
 ```
 
@@ -464,7 +350,7 @@ MMI/
 
 - [ ] Model code for all three stages
 - [ ] Training code for phase 1 and phase 2
-- [ ] Evaluation and runtime benchmarking scripts
+- [ ] Evaluation scripts
 - [ ] Fixed split files
 - [ ] Pretrained weights
 - [ ] Ablation configurations
