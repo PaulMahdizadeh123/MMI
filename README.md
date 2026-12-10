@@ -56,7 +56,6 @@ Enhancing a single RGB image often fails where the scene is almost completely da
 
 ## 🔥 News
 
-- **TODO (date)** &nbsp; Training code, evaluation code, split files and pretrained weights released.
 - **2026-01** &nbsp; Paper published in IEEE Transactions on Multimedia, vol. 28.
 - **2025-04** &nbsp; Paper accepted by IEEE Transactions on Multimedia.
 
